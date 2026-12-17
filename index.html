@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Luz &amp; Foco Fotografia — site de demonstração de estúdio fotográfico fictício em São Roque-SP.">
+<title>Luz &amp; Foco Fotografia — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#ffffff;--surface2:#eceae4;--text:#1f1f1c;--muted:#4f4f48;--accent:#7a3b00;--btn-text:#ffffff;--border:#d6d2c4;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#161613;--surface:#24241f;--surface2:#33332a;--text:#f5f3ea;--muted:#ddd9c8;--accent:#f0b269;--btn-text:#241600;--border:#55523f;--header:#1e1e19;--shadow:0 4px 18px rgba(0,0,0,.45)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.container{width:min(1120px,92%);margin:0 auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--btn-text);padding:.6rem 1rem;z-index:100;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:var(--btn-text);font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent);color:var(--btn-text);text-align:center;font-size:.88rem;padding:.45rem 1rem;font-weight:600}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;position:relative}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600;text-decoration:none}
+nav.main-nav a:hover{text-decoration:underline}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.35rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:var(--btn-text);padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem;text-decoration:none}
+.btn:hover{opacity:.92}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{font-size:1.12rem;margin-bottom:.35rem}
+.card-body p{color:var(--muted);font-size:.95rem;margin-bottom:.6rem}
+.price{font-weight:800;color:var(--accent);font-size:1.1rem}
+.tag{display:inline-block;background:var(--surface2);color:var(--text);font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem;align-items:end}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select{padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem;min-width:200px}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.filter-btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--btn-text);border-color:var(--accent)}
+.sim{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.2rem}
+.result{background:var(--surface2);border-radius:12px;padding:1.1rem 1.3rem}
+.result p{margin-bottom:.3rem}
+.result .total{font-size:1.35rem;font-weight:800;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.step h3{margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.95rem}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.testimonial p{margin-bottom:.7rem}
+.testimonial .who{font-weight:700;color:var(--accent)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-grid address{font-style:normal;color:var(--muted)}
+.contact-img{border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.12);aspect-ratio:4/3;object-fit:cover;width:100%}
+footer.site-footer{background:var(--header);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.4rem}
+.empty-msg{color:var(--muted);font-weight:600}
+@media (max-width:760px){.hero-grid,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none}nav.main-nav.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--header);border-bottom:1px solid var(--border);padding:1rem 4%}nav.main-nav ul{flex-direction:column;gap:.7rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="topbar">Site de demonstração • Portfólio — empresa fictícia, sem atendimento real</div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="#inicio">Luz <span>&amp; Foco</span></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">☰</button>
+<nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+<ul>
+<li><a href="#ensaios">Ensaios</a></li>
+<li><a href="#simulador">Simulador</a></li>
+<li><a href="#como-funciona">Como funciona</a></li>
+<li><a href="#depoimentos">Depoimentos</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero" id="inicio">
+<div class="container hero-grid">
+<div>
+<h1>Suas melhores lembranças, <em>fotografadas com cuidado</em></h1>
+<p>Ensaios, casamentos, aniversários e fotos para o seu negócio em São Roque e região: direção leve, galeria online para escolher suas fotos e álbum impresso opcional, com orçamento transparente antes de fechar.</p>
+<a class="btn" href="#simulador">Simular meu ensaio</a>
+<a class="btn secondary" href="#ensaios">Ver ensaios</a>
+</div>
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Câmera fotográfica profissional sobre mesa de estúdio" width="1200" height="900">
+</div>
+</section>
+<section id="ensaios">
+<div class="container">
+<h2>Ensaios e coberturas</h2>
+<p class="section-sub">Busque pelo tipo de ensaio ou filtre por categoria. Valores de referência para você comparar antes de pedir o orçamento detalhado.</p>
+<div class="toolbar">
+<div class="field">
+<label for="busca">Buscar ensaio ou cobertura</label>
+<input type="search" id="busca" placeholder="Ex.: casamento, família, produto...">
+</div>
+</div>
+<div class="filters" role="group" aria-label="Filtrar por categoria">
+<button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+<button class="filter-btn" type="button" data-filter="casamento" aria-pressed="false">Casamento</button>
+<button class="filter-btn" type="button" data-filter="ensaio" aria-pressed="false">Ensaio</button>
+<button class="filter-btn" type="button" data-filter="evento" aria-pressed="false">Evento</button>
+<button class="filter-btn" type="button" data-filter="comercial" aria-pressed="false">Comercial</button>
+</div>
+<div class="cards" id="cards">
+<article class="card" data-cat="casamento" data-name="casamento cobertura completa album">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Casal de casamento de mãos dadas em cerimônia" width="1200" height="750">
+<div class="card-body"><span class="tag">Casamento</span><h3>Cobertura de Casamento</h3><p>Da preparação à festa, dois fotógrafos, galeria online e prévia em 7 dias.</p><p class="price">a partir de R$ 2.900 / evento</p></div>
+</article>
+<article class="card" data-cat="casamento" data-name="pre wedding ensaio casal externo">
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Casal sorrindo em ensaio externo ao pôr do sol" width="1200" height="750">
+<div class="card-body"><span class="tag">Casamento</span><h3>Pré-Wedding</h3><p>Ensaio externo de 2 horas, 40 fotos tratadas e galeria para compartilhar.</p><p class="price">a partir de R$ 690 / ensaio</p></div>
+</article>
+<article class="card" data-cat="ensaio" data-name="ensaio feminino retrato externo">
+<img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Retrato feminino em luz natural durante ensaio externo" width="1200" height="750">
+<div class="card-body"><span class="tag">Ensaio</span><h3>Ensaio Individual</h3><p>Retratos em estúdio ou externo, direção de poses e 25 fotos tratadas em alta resolução.</p><p class="price">a partir de R$ 390 / ensaio</p></div>
+</article>
+<article class="card" data-cat="ensaio" data-name="ensaio familia crianças externo parque">
+<img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pessoa fotografando com câmera em ensaio de família ao ar livre" width="1200" height="750">
+<div class="card-body"><span class="tag">Ensaio</span><h3>Ensaio de Família</h3><p>Sessão leve de 1 hora em parque ou em casa, ideal para crianças, com 30 fotos tratadas.</p><p class="price">a partir de R$ 490 / ensaio</p></div>
+</article>
+<article class="card" data-cat="evento" data-name="aniversario festa evento cobertura">
+<img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Convidados celebrando em festa de aniversário fotografada" width="1200" height="750">
+<div class="card-body"><span class="tag">Evento</span><h3>Aniversários e Festas</h3><p>Cobertura de até 4 horas, fotos dos convidados, decoração e momentos espontâneos.</p><p class="price">a partir de R$ 790 / evento</p></div>
+</article>
+<article class="card" data-cat="evento" data-name="formatura corporativo evento empresa">
+<img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fotógrafo com câmera registrando evento corporativo" width="1200" height="750">
+<div class="card-body"><span class="tag">Evento</span><h3>Eventos Corporativos</h3><p>Cobertura para empresas, formaturas e inaugurações, com entrega expressa em 48 horas.</p><p class="price">a partir de R$ 990 / evento</p></div>
+</article>
+<article class="card" data-cat="comercial" data-name="produto comercial loja catalogo">
+<img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Câmera e acessórios em mesa de trabalho para foto de produto" width="1200" height="750">
+<div class="card-body"><span class="tag">Comercial</span><h3>Fotos de Produto</h3><p>Fotos para loja virtual e redes sociais, fundo limpo, tratamento e arquivos prontos para publicar.</p><p class="price">a partir de R$ 35 / foto</p></div>
+</article>
+<article class="card" data-cat="comercial" data-name="retrato profissional perfil linkedin comercial">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Retrato profissional masculino em fundo escuro de estúdio" width="1200" height="750">
+<div class="card-body"><span class="tag">Comercial</span><h3>Retrato Profissional</h3><p>Foto de perfil para currículo, LinkedIn e site da empresa, em estúdio com fundo neutro.</p><p class="price">a partir de R$ 190 / sessão</p></div>
+</article>
+</div>
+<p class="empty-msg" id="emptyMsg" hidden>Nenhum ensaio encontrado para essa busca. Tente outro termo ou limpe o filtro.</p>
+</div>
+</section>
+<section id="simulador">
+<div class="container">
+<h2>Simulador de orçamento</h2>
+<p class="section-sub">Escolha o tipo de trabalho, a duração e os adicionais. A estimativa aparece na hora, com parcelamento — sem compromisso.</p>
+<div class="sim">
+<form id="simForm">
+<div class="sim-grid">
+<div class="field">
+<label for="tipoTrabalho">Tipo de trabalho</label>
+<select id="tipoTrabalho">
+<option value="390">Ensaio individual — R$ 390</option>
+<option value="490" selected>Ensaio de família — R$ 490</option>
+<option value="2900">Casamento — R$ 2.900</option>
+<option value="790">Aniversário / festa — R$ 790</option>
+<option value="990">Evento corporativo — R$ 990</option>
+</select>
+</div>
+<div class="field">
+<label for="horas">Duração (horas)</label>
+<input type="number" id="horas" min="1" max="10" step="1" value="2">
+</div>
+<div class="field">
+<label for="album">Álbum impresso</label>
+<select id="album">
+<option value="0" selected>Sem álbum — só digital</option>
+<option value="450">Álbum 20x20 cm — R$ 450</option>
+<option value="790">Álbum premium 30x30 cm — R$ 790</option>
+</select>
+</div>
+<div class="field">
+<label for="extra">Adicional</label>
+<select id="extra">
+<option value="0">Nenhum</option>
+<option value="250">Segundo fotógrafo — R$ 250</option>
+<option value="180">Entrega expressa 48h — R$ 180</option>
+<option value="320">Making of em vídeo curto — R$ 320</option>
+</select>
+</div>
+</div>
+<button class="btn" type="submit">Calcular estimativa</button>
+</form>
+<div class="result" id="resultado" aria-live="polite">
+<p>Preencha os dados e clique em <strong>Calcular estimativa</strong> para ver o valor estimado.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="como-funciona" aria-labelledby="titulo-como">
+<div class="container">
+<h2 id="titulo-como">Como funciona</h2>
+<p class="section-sub">Do primeiro contato à galeria pronta, em três passos simples.</p>
+<div class="steps">
+<div class="step"><h3>1. Simule e reserve</h3><p>Use o simulador, escolha a data e receba a confirmação com o roteiro do ensaio ou da cobertura.</p></div>
+<div class="step"><h3>2. Dia das fotos</h3><p>Direção leve e descontraída durante toda a sessão, para você ficar à vontade na frente da câmera.</p></div>
+<div class="step"><h3>3. Escolha e receba</h3><p>Galeria online para escolher suas fotos, arquivos tratados em alta resolução e álbum, se contratado.</p></div>
+</div>
+</div>
+</section>
+<section id="depoimentos" aria-labelledby="titulo-depoimentos">
+<div class="container">
+<h2 id="titulo-depoimentos">Quem fotografou, recomenda</h2>
+<p class="section-sub">Depoimentos fictícios, apenas para demonstração do layout.</p>
+<div class="testimonials">
+<div class="testimonial"><p>“Eu morria de vergonha de câmera e o ensaio ficou natural. Escolhi as fotos pela galeria, sem pressa, em casa.”</p><p class="who">Camila R. — São Roque-SP</p></div>
+<div class="testimonial"><p>“Cobriram nosso casamento sem atrapalhar a festa. A prévia chegou em uma semana e o álbum ficou lindo.”</p><p class="who">Fernanda e Lucas — Mairinque-SP</p></div>
+<div class="testimonial"><p>“As fotos de produto da minha loja ficaram prontas para o catálogo. Vendi mais pelo celular depois disso.”</p><p class="who">Paulo H. — São Roque-SP</p></div>
+</div>
+</div>
+</section>
+<section id="contato" aria-labelledby="titulo-contato">
+<div class="container contact-grid">
+<div>
+<h2 id="titulo-contato">Fale com a Luz &amp; Foco</h2>
+<p class="section-sub">Empresa fictícia, criada apenas para demonstração de portfólio.</p>
+<address>
+<p>Rua São Paulo, 456 — Centro<br>São Roque-SP — CEP 18130-120 (endereço fictício)</p>
+<p>Telefone/WhatsApp: (11) 90000-9012 (fictício)<br>E-mail: contato@luzefoco.example</p>
+<p>Horário: segunda a sábado, das 9h às 18h, com agendamento prévio.</p>
+</address>
+</div>
+<div>
+<img class="contact-img" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Câmera fotográfica antiga sobre mesa de madeira em estúdio" width="800" height="600">
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p><strong>Luz &amp; Foco Fotografia</strong> — site de demonstração criado para portfólio. Negócio, contatos e depoimentos são fictícios.</p>
+<p>Desenvolvido por Vinícius Almendanha de Souza — Analista de Suporte de TI e estudante de Sistemas para Internet (FATEC São Roque). HTML, CSS e JavaScript puros.</p>
+<p>Site criado por Vinícius Almendanha de Souza (Analista de Suporte de TI / FATEC Sistemas para Internet — HTML, JavaScript, Web Design).</p>
+<p>Imagens: Unsplash (uso livre). © 2026 Luz &amp; Foco Fotografia — Demonstração.</p>
+</div>
+</footer>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<script>
+(function(){
+var menuBtn=document.getElementById('menuBtn');
+var nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',function(){
+var open=nav.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open?'true':'false');
+menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+});
+var filter='todos';
+var busca=document.getElementById('busca');
+var cards=Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+var emptyMsg=document.getElementById('emptyMsg');
+function apply(){
+var q=busca.value.trim().toLowerCase();
+var visible=0;
+cards.forEach(function(c){
+var okCat=(filter==='todos'||c.getAttribute('data-cat')===filter);
+var okQ=(!q||c.getAttribute('data-name').toLowerCase().indexOf(q)>-1);
+var show=okCat&&okQ;
+c.style.display=show?'':'none';
+if(show)visible++;
+});
+emptyMsg.hidden=visible>0;
+}
+document.querySelectorAll('.filter-btn').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.filter-btn').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+filter=b.getAttribute('data-filter');
+apply();
+});
+});
+busca.addEventListener('input',apply);
+var form=document.getElementById('simForm');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+var base=parseFloat(document.getElementById('tipoTrabalho').value);
+var horas=parseInt(document.getElementById('horas').value,10)||1;
+var album=parseFloat(document.getElementById('album').value);
+var extra=parseFloat(document.getElementById('extra').value);
+var horaExtra=Math.max(0,horas-2)*120;
+var total=base+horaExtra+album+extra;
+var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+document.getElementById('resultado').innerHTML='<p>Estimativa: <span class="total">'+fmt(total)+'</span></p><p>'+horas+' hora(s) de cobertura/ensaio'+(horaExtra>0?' • horas extras '+fmt(horaExtra):'')+(album>0?' • álbum incluso':' • somente digital')+(extra>0?' • adicional incluso':'')+'</p><p>Ou em até 3x de '+fmt(total/3)+' sem juros no cartão. Valor de demonstração — confirme as condições no agendamento.</p>';
+});
+})();
+</script>
+</body>
+</html>
